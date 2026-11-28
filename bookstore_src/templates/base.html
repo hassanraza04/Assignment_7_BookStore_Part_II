@@ -1,68 +1,39 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Treble Clef</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chapter &amp; Page</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+    <link rel="icon" href="data:,">
   </head>
   <body>
     <header>
-      <div id="leftHeader">
-        <a href="{{ url_for('home') }}">
-          <img src="{{ url_for('static', filename='images/misc/treble-clef-logo.jpg') }}" alt="Treble Clef logo">
-        </a>
-      </div>
-
+      <a id="storeName" href="{{ url_for('home') }}">Chapter &amp; Page<span>A good book starts here.</span></a>
       <div id="midHeader">
+        <a href="{{ url_for('add_book') }}">Add Book</a>
         <form id="searchBoxForm" action="{{ url_for('search') }}" method="post">
-          <input id="searchBox" type="text" placeholder="Book Title Search" name="search">
-          <input id="searchIcon" type="image" src="{{ url_for('static', filename='images/misc/search-icon.png') }}" alt="search icon">
+          <input id="searchBox" type="search" placeholder="Search book titles" name="search" aria-label="Search book titles" value="{{ searchTerm or '' }}">
+          <button type="submit">Search</button>
         </form>
-
+        {% if categories %}
         <div class="dropdown">
-          <p class="dropdownSelect">Select Category</p>
+          <button class="dropdownSelect" type="button">Browse categories</button>
           <div class="dropdownContent">
             {% for category in categories %}
-              <p>
-                <a href="{{ url_for('category', categoryId=category.categoryId) }}">
-                  {{ category.categoryName }}
-                </a>
-              </p>
+              <p><a href="{{ url_for('category', categoryId=category.categoryId) }}">{{ category.categoryName }}</a></p>
             {% endfor %}
           </div>
         </div>
+        {% endif %}
       </div>
-
-      <div id="rightHeader">
-        <div id="cartIcon">
-          <a href="#">
-            <img src="{{ url_for('static', filename='images/misc/cart-icon.jpg') }}" alt="shopping cart icon">
-          </a>
-        </div>
-        <div id="cartCount">1 item</div>
-        <div class="loginButton"><a href="#">login</a></div>
-         <div class="loginButton">
-        <a href="{{ url_for('add_book') }}">Add Book</a>
-    </div>
-
-      </div>
-
-     
     </header>
 
-    <main>{% block container %}{% endblock %}</main>
+    {% block container %}{% endblock %}
 
     <footer>
-      <div id="footerLeft">
-        <p>The Treble Clef</p>
-        <p>&copy;</p>
-        <a href="#">Contact Us</a>
-        <a href="#">Directions</a>
-      </div>
-      <div id="footerRight">
-        <a href="#"><img src="{{ url_for('static', filename='images/misc/facebook-icon.jpg') }}" alt="Facebook"></a>
-        <a href="#"><img src="{{ url_for('static', filename='images/misc/twitter-icon.jpg') }}" alt="Twitter"></a>
-      </div>
+      <p>Chapter &amp; Page | Classics, new worlds, mysteries and true stories.</p>
+      <a href="{{ url_for('home') }}">Home</a>
     </footer>
   </body>
 </html>

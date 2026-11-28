@@ -1,58 +1,43 @@
 {% extends 'base.html' %}
-
 {% block container %}
 <main>
-    <section id="catLeft">
+    <nav id="catLeft" aria-label="Categories">
         {% for cat in categories %}
-            {% if selectedCategory and selectedCategory.categoryId == cat.categoryId %}
-                <p class="selectedCategory">{{ cat.categoryName }}</p>
-            {% else %}
-                <p class="notSelectedCategory">
-                    <a href="{{ url_for('category', categoryId=cat.categoryId) }}">
-                        {{ cat.categoryName }}
-                    </a>
-                </p>
-            {% endif %}
-        {% endfor %}
-    </section>
-
-    <section id="catRight">
-        {% if searchTerm %}
-            <p style="margin:20px;">Search results for "{{ searchTerm }}"</p>
-        {% endif %}
-
-        {% if nothingFound %}
-            <p style="color:#dd1d5e; font-weight:bold; margin:20px; font-size:1.2em;">
-                No results found for "{{ searchTerm }}"
+            <p class="{{ 'selectedCategory' if selectedCategory and selectedCategory.categoryId == cat.categoryId else 'notSelectedCategory' }}">
+                <a href="{{ url_for('category', categoryId=cat.categoryId) }}">{{ cat.categoryName }}</a>
             </p>
-        {% endif %}
-
+        {% endfor %}
+    </nav>
+    <section id="catRight">
+        <div class="catalogHeading">
+            <h1>{% if selectedCategory %}{{ selectedCategory.categoryName }}{% elif searchTerm %}Results for "{{ searchTerm }}"{% else %}All books{% endif %}</h1>
+            <form action="{{ url_for('category') if selectedCategory else url_for('search') }}" method="{{ 'get' if selectedCategory else 'post' }}">
+                {% if selectedCategory %}
+                <input type="hidden" name="categoryId" value="{{ selectedCategory.categoryId }}">
+                {% else %}
+                <input type="hidden" name="search" value="{{ searchTerm }}">
+                {% endif %}
+                <label for="sort">Sort by</label>
+                <select id="sort" name="sort">
+                    <option value="title" {% if sort == 'title' %}selected{% endif %}>Title A-Z</option>
+                    <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: low to high</option>
+                    <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: high to low</option>
+                </select>
+                <button type="submit">Sort</button>
+            </form>
+        </div>
+        {% if not books %}<p id="notFoundMessage">No results found{% if searchTerm %} for "{{ searchTerm }}"{% endif %}.</p>{% endif %}
         {% for book in books %}
         <div class="book">
-            <div>
-                <a href="{{ url_for('book_detail', bookId=book.bookId) }}">
-    <img
-        src="{{ url_for('static', filename='images/books/' + book.image) }}"
-        alt="{{ book.title }}"
-    >
-         </a>
-            </div>
-
+            <a href="{{ url_for('book_detail', bookId=book.bookId) }}">
+                <img src="{{ url_for('static', filename='images/books/' + book.image) }}" alt="{{ book.title }}">
+            </a>
             <div class="bookDetailBox">
-                <p class="bookTitle">
-    <a href="{{ url_for('book_detail', bookId=book.bookId) }}">
-        {{ book.title }}
-    </a>
-                </p>
+                <p class="bookTitle"><a href="{{ url_for('book_detail', bookId=book.bookId) }}">{{ book.title }}</a></p>
                 <p class="bookDetail">by {{ book.author }}</p>
                 <p class="bookDetail">ISBN: {{ book.isbn }}</p>
                 <p class="bookPrice">${{ '%.2f'|format(book.price) }}</p>
-
-                <a class="actionButton" href="#">Add to cart</a>
-
-                {% if book.readNow == 1 %}
-                    <a class="actionButton" href="#">Read Now</a>
-                {% endif %}
+                {% if book.readNow == 1 %}<span class="readNow">Read Now</span>{% endif %}
             </div>
         </div>
         {% endfor %}
