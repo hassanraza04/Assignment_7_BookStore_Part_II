@@ -1,1 +1,112 @@
+body {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    font: 16px/1.5 Arial, sans-serif;
+    color: #24382e;
+    background: #faf8f1;
+}
 
+a { color: #285342; }
+a:hover { color: #985021; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
+h1 { font-size: 30px; }
+h2 { font-size: 25px; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+}
+
+#storeName {
+    font: bold 30px Georgia, serif;
+    text-decoration: none;
+}
+
+#storeName span {
+    display: block;
+    margin-top: 8px;
+    font: 14px Arial, sans-serif;
+}
+
+#midHeader { display: flex; align-items: center; gap: 16px; }
+#searchBoxForm { display: flex; gap: 6px; }
+input, select, button { font: inherit; padding: 8px; }
+input, select { border: 1px solid #9eada1; background: white; border-radius: 3px; }
+button { border: 0; border-radius: 3px; background: #285342; color: white; cursor: pointer; }
+button:hover { background: #36674e; }
+
+.dropdown { position: relative; }
+.dropdownSelect { white-space: nowrap; }
+.dropdownContent {
+    display: none;
+    position: absolute;
+    right: 0;
+    min-width: 230px;
+    background: white;
+    border: 1px solid #9eada1;
+    padding: 0 16px;
+    z-index: 1;
+}
+.dropdown:hover .dropdownContent,
+.dropdown:focus-within .dropdownContent { display: block; }
+
+main { display: flex; border-top: 1px solid #bdc8bd; min-height: 460px; }
+#mainLeft {
+    width: 42%;
+    padding: 60px 32px 50px 0;
+    box-sizing: border-box;
+}
+#mainLeft h1 { font-size: 48px; margin-top: 0; }
+.welcomeText { max-width: 350px; }
+#mainRight { flex: 1; padding: 24px 0 32px 32px; border-left: 1px solid #bdc8bd; }
+#categorySelections { display: flex; flex-wrap: wrap; gap: 24px; }
+.category { width: calc(50% - 12px); }
+.category a { display: block; font-weight: bold; text-decoration: none; }
+.category img { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 3px; }
+.category span { display: block; padding-top: 8px; }
+
+#catLeft { flex: 0 0 200px; padding: 24px 20px 24px 0; border-right: 1px solid #bdc8bd; }
+.selectedCategory, .notSelectedCategory { margin: 0 0 12px; padding: 10px; border-radius: 3px; }
+.notSelectedCategory { background: #e8eddf; }
+.selectedCategory { background: #285342; }
+.selectedCategory a { color: white; }
+#catLeft a { display: block; text-decoration: none; }
+#catRight { flex: 1; min-width: 0; padding: 24px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 24px; }
+.catalogHeading { width: 100%; }
+.catalogHeading h1 { margin-top: 0; }
+.catalogHeading form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.book { display: flex; gap: 18px; width: calc(50% - 12px); align-items: flex-start; }
+.book img { width: 112px; height: 168px; object-fit: cover; border-radius: 2px; }
+.bookDetailBox { min-width: 0; }
+.bookTitle { font-weight: bold; margin: 0 0 8px; line-height: 1.3; }
+.bookDetail { margin: 4px 0; font-size: 13px; overflow-wrap: anywhere; }
+.bookPrice { font-weight: bold; margin: 10px 0; }
+.readNow { display: inline-block; padding: 3px 8px; font-size: 12px; background: #e8eddf; border-radius: 3px; }
+.detailPage .book { width: 100%; gap: 30px; }
+.detailPage .book img { width: 200px; height: 300px; }
+.detailPage h1 { margin-top: 0; }
+.errorPage { display: block; padding: 24px 0; }
+#notFoundMessage { width: 100%; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #bdc8bd; padding: 20px 0; font-size: 13px; }
+
+@media (max-width: 850px) {
+    header, #midHeader { flex-wrap: wrap; }
+    .book { width: 100%; }
+    #catLeft { flex-basis: 150px; }
+}
+
+@media (max-width: 600px) {
+    body { padding: 0 16px; }
+    main { flex-direction: column; }
+    #mainLeft { width: 100%; padding: 30px 0 16px; }
+    #mainLeft h1 { font-size: 38px; }
+    #mainRight { padding: 16px 0 24px; border-left: 0; }
+    #catLeft { flex-basis: auto; padding: 16px 0; border-right: 0; }
+    #catRight { padding: 16px 0 24px; }
+    .detailPage .book { flex-direction: column; }
+    footer { align-items: flex-start; }
+}
